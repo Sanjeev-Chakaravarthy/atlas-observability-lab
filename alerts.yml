@@ -7,7 +7,7 @@ groups:
           sum(rate(checkout_requests_total{status="error"}[1m]))
           /
           sum(rate(checkout_requests_total[1m]))
-          < 0.10
+          > 0.10
         for: 1m
         labels:
           severity: critical

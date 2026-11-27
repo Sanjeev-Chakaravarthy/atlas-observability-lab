@@ -42,6 +42,8 @@ app.get('/checkout', (req, res) => {
     requestCounter.inc({ status: 'error' });
     logLine({
       timestamp: new Date().toISOString(),
+      level: 'error',
+      request_id: requestId,
       message: `checkout failed: ${dep.reason}`,
     });
     res.status(502).json({ error: 'payment_failed' });
@@ -59,6 +61,11 @@ app.get('/checkout', (req, res) => {
 });
 
 app.get('/health', (req, res) => {
+  const dep = checkPayments();
+  if (!dep.ok) {
+    res.status(503).json({ status: 'degraded' });
+    return;
+  }
   res.status(200).json({ status: 'ok' });
 });
 
